@@ -1,23 +1,42 @@
-# ShopiNow - E-Commerce Platform
+# ShopiNow Frontend
 
-A modern e-commerce platform built with Angular, featuring a clean UI/UX, comprehensive product browsing, search functionality, shopping cart, and checkout process.
+Modern e-commerce frontend application built with Angular, featuring a clean Amazon-style UI, comprehensive product browsing, search functionality, shopping cart, and user authentication.
 
-## 🚀 Features
+## 📋 Table of Contents
+
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Prerequisites](#-prerequisites)
+- [Installation](#-installation)
+- [Configuration](#-configuration)
+- [Running the Application](#-running-the-application)
+- [Project Structure](#-project-structure)
+- [Development](#-development)
+- [Deployment](#-deployment)
+- [License](#-license)
+- [Author](#-author)
+- [Acknowledgments](#-acknowledgments)
+
+## ✨ Features
 
 ### Core Functionality
-- **Product Browsing**: Browse featured products with filtering and sorting
-- **Advanced Search**: Search products by name, description, category, and tags
+- **Product Browsing**: Browse all products with filtering and sorting
+- **Advanced Search**: Smart search with category filtering, price range, and rating filters
 - **Category Navigation**: Browse products by category (Electronics, Fashion, Home, Beauty, Sports)
 - **Shopping Cart**: Add products to cart with quantity management
-- **Checkout Process**: Complete checkout with shipping address and payment details
-- **User Authentication**: Login and registration pages
-- **Product Details**: Detailed product pages with related products
-- **Amazon-Style Design**: Clean, professional interface inspired by Amazon
+- **Checkout Process**: Complete checkout with shipping address
+- **User Authentication**: Login and registration with JWT authentication
+- **User Profile**: View profile and order history
+- **Product Details**: Detailed product pages with quantity selection
 - **Responsive Design**: Fully responsive layout for desktop, tablet, and mobile devices
+
+### Advanced Features
+- **Smart Search**: Prioritizes product name matches, handles short queries intelligently
 - **Filtering & Sorting**: Filter by category, price range, and rating. Sort by relevance, price, rating, and newest
 - **Sticky Navigation**: Fixed header with search and category navigation
-- **Search Suggestions**: Autocomplete suggestions while typing
-- **Cart Persistence**: Shopping cart saved to localStorage
+- **Cart Persistence**: Shopping cart synchronized with backend
+- **Protected Routes**: Authentication guards for protected pages
+- **Error Handling**: Global error handling with automatic redirects
 
 ## 🛠️ Tech Stack
 
@@ -28,210 +47,253 @@ A modern e-commerce platform built with Angular, featuring a clean UI/UX, compre
 - **State Management**: RxJS 7.8.0 (BehaviorSubject, Observables)
 - **Routing**: Angular Router
 - **Forms**: Angular Forms (Template-driven)
+- **HTTP Client**: Angular HttpClient with interceptors
 - **Testing**: Vitest 4.0.8
 - **Package Manager**: npm 10.9.3
 
-## 📦 Installation
+## 📦 Prerequisites
 
-### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn
+Before you begin, ensure you have the following installed:
 
-### Setup Steps
+- **Node.js 18+** or higher
+  ```bash
+  node --version
+  ```
 
-1. **Clone the repository** (if applicable) or navigate to the project directory
+- **npm 10+** or higher
+  ```bash
+  npm --version
+  ```
 
-2. **Install dependencies**:
+- **Angular CLI** (optional, but recommended)
+  ```bash
+  npm install -g @angular/cli
+  ```
+
+## 🚀 Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd shopinow-frontend
+   ```
+
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-3. **Start the development server**:
+3. **Configure API URL** (see [Configuration](#-configuration))
+
+4. **Start the development server**
    ```bash
    npm start
    ```
 
-4. **Open your browser** and navigate to:
+5. **Open your browser** and navigate to:
    ```
    http://localhost:4200
    ```
 
-## 🏗️ Project Structure
+## ⚙️ Configuration
+
+### API Configuration
+
+The frontend connects to the backend API. Configure the API URL in `src/environments/environment.ts`:
+
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:8080/api'
+};
+```
+
+For production, create `src/environments/environment.prod.ts`:
+
+```typescript
+export const environment = {
+  production: true,
+  apiUrl: 'https://api.yourdomain.com/api'
+};
+```
+
+### Environment Variables (Optional)
+
+You can also use environment variables by modifying `angular.json`:
+
+```json
+{
+  "configurations": {
+    "production": {
+      "fileReplacements": [
+        {
+          "replace": "src/environments/environment.ts",
+          "with": "src/environments/environment.prod.ts"
+        }
+      ]
+    }
+  }
+}
+```
+
+## 🏃 Running the Application
+
+### Development Mode
+
+```bash
+# Start development server
+npm start
+```
+
+The application will be available at `http://localhost:4200` and will automatically reload when you make changes.
+
+### Build for Production
+
+```bash
+# Build the application
+npm run build
+```
+
+The production build will be in `dist/shopinow/browser/`.
+
+### Run Tests
+
+```bash
+# Run unit tests
+npm test
+```
+
+## 📁 Project Structure
 
 ```
-shopinow/
+shopinow-frontend/
 ├── src/
 │   ├── app/
 │   │   ├── components/          # Reusable components
 │   │   │   └── product-card.component.ts
-│   │   ├── data/                # Mock data
+│   │   ├── data/               # Type definitions
 │   │   │   └── product-data.ts
-│   │   ├── layout/             # Layout components
-│   │   │   ├── app-shell.component.ts    # Main layout with navbar
-│   │   │   └── app-footer.component.ts   # Footer component
-│   │   ├── pages/              # Page components
+│   │   ├── guards/             # Route guards
+│   │   │   └── auth.guard.ts
+│   │   ├── interceptors/       # HTTP interceptors
+│   │   │   ├── auth.interceptor.ts
+│   │   │   └── error.interceptor.ts
+│   │   ├── layout/            # Layout components
+│   │   │   ├── app-shell.component.ts
+│   │   │   └── app-footer.component.ts
+│   │   ├── pages/             # Page components
 │   │   │   ├── home-page.component.ts
 │   │   │   ├── search-results-page.component.ts
 │   │   │   ├── category-page.component.ts
 │   │   │   ├── product-detail-page.component.ts
 │   │   │   ├── cart-page.component.ts
 │   │   │   ├── checkout-page.component.ts
-│   │   │   └── auth-page.component.ts
-│   │   ├── services/           # Services
+│   │   │   ├── auth-page.component.ts
+│   │   │   └── account-page.component.ts
+│   │   ├── services/          # Services
+│   │   │   ├── api.service.ts
+│   │   │   ├── auth.service.ts
 │   │   │   ├── cart.service.ts
+│   │   │   ├── product.service.ts
 │   │   │   └── search.service.ts
-│   │   ├── pipes/             # Custom pipes
-│   │   │   └── floor.pipe.ts
 │   │   ├── app.routes.ts      # Route configuration
+│   │   ├── app.config.ts      # App configuration
 │   │   └── app.ts             # Root component
-│   └── styles.scss            # Global styles
+│   ├── environments/          # Environment configuration
+│   │   └── environment.ts
+│   ├── styles.scss            # Global styles
+│   ├── index.html             # Main HTML file
+│   └── main.ts               # Application entry point
+├── public/                    # Static assets
 ├── package.json
+├── angular.json
 └── README.md
 ```
 
-## 📄 Available Routes
-
-- `/` - Homepage with featured products and filters
-- `/search?q=query&category=category` - Search results page
-- `/category/:category` - Category page (electronics, fashion, home, beauty, sports)
-- `/product/:id` - Product detail page
-- `/cart` - Shopping cart page
-- `/checkout` - Checkout page
-- `/auth/login` - Login page
-- `/auth/register` - Registration page
-- `/account` - Account page (placeholder)
-
-## 🎨 Key Features Explained
-
-### Search Functionality
-- **Smart Search**: Prioritizes product name matches
-- **Short Query Handling**: For 1-2 character queries, only searches product names
-- **Category Filtering**: Filter search results by category
-- **Advanced Filters**: Price range and rating filters
-- **Autocomplete**: Real-time search suggestions
-
-### Shopping Cart
-- **Persistent Cart**: Cart items saved to localStorage
-- **Quantity Management**: Update quantities directly in cart
-- **Real-time Updates**: Cart badge updates automatically
-- **Price Calculation**: Automatic subtotal, tax, and total calculation
-
-### Product Filtering
-- **Category Filter**: Filter by product category
-- **Price Range**: Set minimum and maximum price
-- **Rating Filter**: Filter by minimum rating (4+, 4.5+)
-- **Sorting Options**: 
-  - Relevance
-  - Price: Low to High
-  - Price: High to Low
-  - Customer Rating
-  - Newest Arrivals
-
-## 🎯 Usage Examples
-
-### Searching for Products
-1. Type in the search bar (e.g., "phone")
-2. Select a category from the dropdown (optional)
-3. Press Enter or click the search button
-4. View filtered results with advanced filters
-
-### Adding to Cart
-1. Browse products on homepage or category pages
-2. Click "Add to Cart" on any product card
-3. View cart by clicking the cart icon in the navbar
-4. Adjust quantities or remove items
-
-### Filtering Products
-1. On homepage or search results, use the sidebar filters
-2. Select category, set price range, or choose minimum rating
-3. Results update automatically
-4. Use "Clear all" to reset filters
-
-## 🔧 Development
+## 🧪 Development
 
 ### Available npm Scripts
 
-- `npm start` - Start the development server (runs on http://localhost:4200)
-- `npm run build` - Build the application for production
-- `npm run watch` - Build and watch for changes in development mode
-- `npm test` - Run unit tests using Vitest
+- `npm start` - Start development server (http://localhost:4200)
+- `npm run build` - Build for production
+- `npm run watch` - Build and watch for changes
+- `npm test` - Run unit tests
 - `npm run ng` - Access Angular CLI directly
 
+### Code Structure
+
+- **Components**: Standalone components using Angular's standalone API
+- **Services**: Injectable services for business logic and API calls
+- **Interceptors**: HTTP interceptors for authentication and error handling
+- **Guards**: Route guards for protecting routes
+- **Routes**: Centralized route configuration in `app.routes.ts`
+
+
+## 🚢 Deployment
+
 ### Build for Production
+
 ```bash
 npm run build
 ```
 
-The build artifacts will be stored in the `dist/shopinow/` directory.
+The production build will be in `dist/shopinow/browser/`.
 
-### Run Tests
-```bash
-npm test
-```
+### Deployment Options
 
-Tests are configured using Vitest. The test suite includes component tests and service tests.
+#### Netlify
+1. Build the project: `npm run build`
+2. Drag and drop the `dist/shopinow/browser/` folder to Netlify
+3. Configure environment variables if needed
 
-### Development Server
-```bash
-npm start
-```
+#### Vercel
+1. Connect your repository to Vercel
+2. Set build command: `npm run build`
+3. Set output directory: `dist/shopinow/browser`
+4. Deploy
 
-The development server will automatically reload when you make changes to the source files.
+#### GitHub Pages
+1. Build the project: `npm run build`
+2. Copy contents of `dist/shopinow/browser/` to `gh-pages` branch
+3. Enable GitHub Pages in repository settings
 
-## 🚀 Deployment
+#### AWS S3 + CloudFront
+1. Build the project: `npm run build`
+2. Upload `dist/shopinow/browser/` contents to S3 bucket
+3. Configure CloudFront distribution
+4. Set up custom domain (optional)
 
-### Build for Production
-```bash
-npm run build
-```
+#### Firebase Hosting
+1. Install Firebase CLI: `npm install -g firebase-tools`
+2. Initialize Firebase: `firebase init`
+3. Build: `npm run build`
+4. Deploy: `firebase deploy`
 
-The production build will be in `dist/shopinow/browser/`. You can deploy this folder to any static hosting service:
+### Production Checklist
 
-- **Netlify**: Drag and drop the `browser` folder
-- **Vercel**: Connect your repository or deploy the `browser` folder
-- **GitHub Pages**: Copy contents of `browser` folder to your gh-pages branch
-- **AWS S3**: Upload the `browser` folder contents to an S3 bucket
-- **Firebase Hosting**: Use `firebase deploy` after configuring Firebase
+- [ ] Update API URL in `environment.prod.ts`
+- [ ] Configure CORS on backend for production domain
+- [ ] Enable production mode in Angular
+- [ ] Set up error tracking (e.g., Sentry)
+- [ ] Configure analytics (optional)
+- [ ] Set up SSL/HTTPS
+- [ ] Test all features in production environment
 
-### Environment Variables
-No environment variables are required for this application. All data is static and stored in the codebase.
-
-## 📝 Notes
-
-- This is a frontend-only application with mock data
-- Cart data is persisted in localStorage (key: `shopinow_cart`)
-- Product images are loaded from Unsplash
-- All product data is static (no database)
-- No backend API required - all functionality is client-side
-
-## 📊 Project Status
-
-- ✅ Core features implemented
-- ✅ Responsive design complete
-- ✅ Search and filtering working
-- ✅ Cart functionality operational
-- ⚠️ Backend integration pending
-- ⚠️ Authentication is UI-only
-
-## 🤝 Contributing
-
-This is a personal project, but suggestions and improvements are welcome!
-
-If you'd like to contribute:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📞 Support
-
-For issues, questions, or suggestions, please open an issue on the repository.
 
 ## 📄 License
 
-This project is for educational purposes.
+This project is part of the ShopiNow e-commerce platform.
+
+## 👤 Author
+
+ShopiNow Development Team
+
+## 🙏 Acknowledgments
+
+- Angular team
+- Bootstrap team
+- All contributors
 
 ---
 
-**Built with ❤️ using Angular**
+**Note**: This frontend is designed to work with the ShopiNow backend API. Ensure the backend is running and configured correctly before starting the frontend application.
