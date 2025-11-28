@@ -172,6 +172,20 @@
         }
       }
 
+      .loading-message {
+        text-align: center;
+        padding: 3rem 1rem;
+        background: #fff;
+        border-radius: 8px;
+        border: 1px solid #d5d9d9;
+
+        p {
+          color: #0f1111;
+          font-size: 1rem;
+          margin: 0;
+        }
+      }
+
       .no-results {
         text-align: center;
         padding: 3rem 1rem;

@@ -35,7 +35,7 @@
                 <label>Qty:</label>
                 <select
                   [ngModel]="item.quantity"
-                  (ngModelChange)="updateQuantity(item.product.id, $event)"
+                  (ngModelChange)="updateQuantity(item, $event)"
                   class="qty-select"
                   [name]="'qty-' + item.product.id"
                 >
@@ -46,7 +46,7 @@
               <button
                 type="button"
                 class="action-link delete-btn"
-                (click)="removeItem(item.product.id)"
+                (click)="removeItem(item)"
               >
                 Delete
               </button>

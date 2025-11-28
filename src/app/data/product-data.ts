@@ -22,6 +22,7 @@ export interface Product {
 }
 
 export interface CartItem {
+  id?: number; // Backend cart item ID
   product: Product;
   quantity: number;
 }

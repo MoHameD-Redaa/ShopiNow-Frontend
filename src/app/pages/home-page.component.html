@@ -17,7 +17,7 @@
             id="categoryFilter"
           >
             <option value="all">All Categories</option>
-            <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.title }}</option>
+            <option *ngFor="let cat of categories" [value]="cat.name">{{ cat?.name || 'Category' }}</option>
           </select>
         </div>
 
@@ -55,7 +55,7 @@
 
     <div class="products-section">
       <div class="results-header">
-        <h2>Featured Products</h2>
+        <h2>All Products</h2>
         <div class="sort-controls">
           <label>Sort by:</label>
           <select [(ngModel)]="selectedSort" (ngModelChange)="onFilterChange()" class="sort-select">
@@ -64,12 +64,16 @@
         </div>
       </div>
 
-      <div *ngIf="filteredProducts.length === 0" class="no-results">
+      <div *ngIf="loading" class="loading-message">
+        <p>Loading products...</p>
+      </div>
+
+      <div *ngIf="!loading && filteredProducts.length === 0" class="no-results">
         <p>No products match your filters.</p>
         <button type="button" class="clear-btn" (click)="clearFilters()">Clear filters</button>
       </div>
 
-      <div *ngIf="filteredProducts.length > 0" class="product-grid">
+      <div *ngIf="!loading && filteredProducts.length > 0" class="product-grid">
         <app-product-card
           *ngFor="let product of filteredProducts"
           [product]="product"

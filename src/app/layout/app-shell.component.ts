@@ -5,6 +5,7 @@ import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router
 import { filter } from 'rxjs/operators';
 import { SearchService } from '../services/search.service';
 import { CartService } from '../services/cart.service';
+import { AuthService } from '../services/auth.service';
 
 import { AppFooterComponent } from './app-footer.component';
 
@@ -22,6 +23,8 @@ export class AppShellComponent implements OnInit {
   showSuggestions = false;
   cartCount = 0;
   isAuthPage = false;
+  isAuthenticated = false;
+  currentUser: any = null;
 
   readonly searchCategories = [
     { value: 'all', label: 'All' },
@@ -35,12 +38,19 @@ export class AppShellComponent implements OnInit {
   constructor(
     private router: Router,
     private searchService: SearchService,
-    private cartService: CartService
+    private cartService: CartService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
-    this.cartService.cartItems$.subscribe(() => {
-      this.cartCount = this.cartService.getCartCount();
+    this.cartService.getCartCount().subscribe(count => {
+      this.cartCount = count;
+    });
+
+    // Check authentication status
+    this.authService.currentUser$.subscribe(user => {
+      this.isAuthenticated = !!user;
+      this.currentUser = user;
     });
 
     this.router.events
@@ -53,10 +63,16 @@ export class AppShellComponent implements OnInit {
     this.isAuthPage = this.router.url.startsWith('/auth');
   }
 
+  logout(): void {
+    this.authService.logout();
+  }
+
   onSearchInput(): void {
     if (this.searchQuery && this.searchQuery.trim().length >= 2) {
-      this.suggestions = this.searchService.getSuggestions(this.searchQuery);
-      this.showSuggestions = this.suggestions.length > 0;
+      this.searchService.getSuggestions(this.searchQuery).subscribe(suggestions => {
+        this.suggestions = suggestions;
+        this.showSuggestions = suggestions.length > 0;
+      });
     } else {
       this.suggestions = [];
       this.showSuggestions = false;
@@ -64,17 +80,31 @@ export class AppShellComponent implements OnInit {
   }
 
   onCategoryChange(category: string): void {
+    console.log('[Navbar] Category changed to:', category);
     this.selectedSearchCategory = category;
+    
     // If there's already a search query, trigger search with new category
     if (this.searchQuery && this.searchQuery.trim().length > 0) {
       // Trigger search with new category
       this.onSearch();
-    } else if (category && category !== 'all') {
-      // If no search query but category is selected, go to category page
-      this.router.navigate(['/category', category]);
-    } else if (category === 'all') {
+      return;
+    }
+    
+    // Get current URL
+    const currentUrl = this.router.url;
+    console.log('[Navbar] Current URL:', currentUrl);
+    
+    if (category === 'all') {
       // If "All" is selected, go to home page
-      this.router.navigate(['/']);
+      if (currentUrl !== '/') {
+        console.log('[Navbar] Navigating to homepage (All selected)');
+        this.router.navigate(['/']);
+      }
+    } else if (category && category !== 'all') {
+      // Always navigate to category page for consistency
+      const categoryLower = category.toLowerCase();
+      console.log('[Navbar] Navigating to category page:', categoryLower);
+      this.router.navigate(['/category', categoryLower]);
     }
   }
 

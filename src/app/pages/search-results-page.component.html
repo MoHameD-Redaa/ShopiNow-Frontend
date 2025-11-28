@@ -28,7 +28,7 @@
             id="categoryFilter"
           >
             <option value="all">All Categories</option>
-            <option *ngFor="let cat of categories" [value]="cat.id">{{ cat.title }}</option>
+            <option *ngFor="let cat of categories" [value]="cat.name">{{ cat.name }}</option>
           </select>
         </div>
 

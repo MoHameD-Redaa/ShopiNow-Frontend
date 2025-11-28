@@ -8,15 +8,16 @@ import { HomePageComponent } from './pages/home-page.component';
 import { ProductDetailPageComponent } from './pages/product-detail-page.component';
 import { AccountPageComponent } from './pages/account-page.component';
 import { SearchResultsPageComponent } from './pages/search-results-page.component';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-  { path: '', component: HomePageComponent },
-  { path: 'search', component: SearchResultsPageComponent },
-  { path: 'category/:category', component: CategoryPageComponent },
-  { path: 'product/:id', component: ProductDetailPageComponent },
-  { path: 'cart', component: CartPageComponent },
-  { path: 'checkout', component: CheckoutPageComponent },
-  { path: 'account', component: AccountPageComponent },
+  { path: '', component: HomePageComponent }, // Public - browse products
+  { path: 'search', component: SearchResultsPageComponent }, // Public - search
+  { path: 'category/:category', component: CategoryPageComponent }, // Public - browse by category
+  { path: 'product/:id', component: ProductDetailPageComponent }, // Public - view product
+  { path: 'cart', component: CartPageComponent }, // Public - view cart (but API calls require auth)
+  { path: 'checkout', component: CheckoutPageComponent, canActivate: [authGuard] }, // Protected - requires login
+  { path: 'account', component: AccountPageComponent, canActivate: [authGuard] }, // Protected - requires login
   { path: 'auth/login', component: AuthPageComponent },
   { path: 'auth/register', component: AuthPageComponent },
   { path: '**', redirectTo: '' }

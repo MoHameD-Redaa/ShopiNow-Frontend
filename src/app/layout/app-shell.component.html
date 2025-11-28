@@ -14,7 +14,7 @@
             class="search-category" 
             aria-label="Search category"
             [(ngModel)]="selectedSearchCategory"
-            (change)="onCategoryChange($any($event.target).value)"
+            (ngModelChange)="onCategoryChange($event)"
             name="searchCategory"
           >
             <option *ngFor="let cat of searchCategories" [value]="cat.value">{{ cat.label }}</option>
@@ -62,12 +62,20 @@
       </div>
 
       <div class="header-actions">
-        <a routerLink="/auth/login" class="account-menu">
+        <a *ngIf="!isAuthenticated" routerLink="/auth/login" class="account-menu">
           <span class="account-label">Hello, sign in</span>
           <span class="account-text">Account & Lists</span>
         </a>
+        <a *ngIf="isAuthenticated" routerLink="/account" class="account-menu">
+          <span class="account-label">Hello, {{ currentUser?.name || 'User' }}</span>
+          <span class="account-text">Account & Lists</span>
+        </a>
 
-        <div class="returns-orders">
+        <a *ngIf="isAuthenticated" routerLink="/account" class="returns-orders">
+          <span class="returns-label">Returns</span>
+          <span class="returns-text">& Orders</span>
+        </a>
+        <div *ngIf="!isAuthenticated" class="returns-orders">
           <span class="returns-label">Returns</span>
           <span class="returns-text">& Orders</span>
         </div>

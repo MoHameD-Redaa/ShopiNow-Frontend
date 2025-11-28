@@ -1,15 +1,19 @@
 <div class="category-page">
-  <div class="category-header">
+  <div class="category-header" *ngIf="selectedCategoryId">
     <div class="breadcrumb">
       <a routerLink="/">Home</a>
       <span>></span>
-      <span>{{ selectedCategory.title }}</span>
+      <span>{{ selectedCategory?.name || selectedCategoryId | titlecase }}</span>
     </div>
-    <h1>{{ selectedCategory.title }}</h1>
-    <p class="category-description">{{ selectedCategory.description }}</p>
+    <h1>{{ selectedCategory?.name || selectedCategoryId | titlecase }}</h1>
+    <p class="category-description" *ngIf="selectedCategory?.description">{{ selectedCategory?.description }}</p>
+  </div>
+  
+  <div *ngIf="!selectedCategoryId && !loading" class="error-message">
+    <p>Category not found or failed to load.</p>
   </div>
 
-  <div class="category-content">
+  <div class="category-content" *ngIf="!loading && !error && selectedCategoryId">
     <div class="results-header">
       <div class="results-info">
         <span>{{ filteredProducts.length }} {{ filteredProducts.length === 1 ? 'product' : 'products' }}</span>

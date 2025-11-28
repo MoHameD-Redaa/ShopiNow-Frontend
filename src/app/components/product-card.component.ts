@@ -19,7 +19,11 @@ export class ProductCardComponent {
   addToCart(event: Event): void {
     event.preventDefault();
     event.stopPropagation();
-    this.cartService.addToCart(this.product, 1);
+    this.cartService.addToCart(this.product, 1).subscribe({
+      error: (error) => {
+        console.error('Error adding to cart:', error);
+      }
+    });
   }
 }
 
