@@ -1,0 +1,36 @@
+<div class="category-page">
+  <div class="category-header">
+    <div class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>></span>
+      <span>{{ selectedCategory.title }}</span>
+    </div>
+    <h1>{{ selectedCategory.title }}</h1>
+    <p class="category-description">{{ selectedCategory.description }}</p>
+  </div>
+
+  <div class="category-content">
+    <div class="results-header">
+      <div class="results-info">
+        <span>{{ filteredProducts.length }} {{ filteredProducts.length === 1 ? 'product' : 'products' }}</span>
+      </div>
+      <div class="sort-controls">
+        <label>Sort by:</label>
+        <select [(ngModel)]="selectedSort" (ngModelChange)="onSortChange()" class="sort-select">
+          <option *ngFor="let option of sortOptions" [value]="option.value">{{ option.label }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="product-grid">
+      <app-product-card
+        *ngFor="let product of filteredProducts"
+        [product]="product"
+      ></app-product-card>
+      <p class="empty" *ngIf="!filteredProducts.length">
+        No products in this category yet. Please check back soon.
+      </p>
+    </div>
+  </div>
+</div>
+

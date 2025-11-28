@@ -1,0 +1,33 @@
+<section class="account">
+  <header>
+    <p class="eyebrow">Welcome back</p>
+    <h1>Your dashboard</h1>
+    <p>Review recent orders and manage saved addresses.</p>
+  </header>
+
+  <div class="highlight-grid">
+    <article *ngFor="let highlight of highlights">
+      <h2>{{ highlight.title }}</h2>
+      <p>{{ highlight.detail }}</p>
+    </article>
+  </div>
+
+  <div class="orders">
+    <div class="section-heading">
+      <h2>Recent activity</h2>
+      <a routerLink="/account">See all orders</a>
+    </div>
+    <p class="note">Orders are automatically tracked with delivery updates.</p>
+    <div class="order-list">
+      <article *ngFor="let order of recentOrders">
+        <div>
+          <p class="order-id">Order {{ order.id }}</p>
+          <p class="order-status">{{ order.status }}</p>
+        </div>
+        <span class="order-total">{{ order.total }}</span>
+        <p class="eta">{{ order.eta }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
